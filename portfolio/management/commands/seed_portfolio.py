@@ -93,7 +93,7 @@ PROJECTS = [
             "transfer. Setting temperature to 0 matters when the output feeds a tool. Most 'AI bugs' are setup bugs."
         ),
         image="", image_caption="",
-        github_url="", demo_url="", demo_label="",
+        github_url="https://github.com/huntermeyers321-ux/langchain_agent", demo_url="", demo_label="",
     ),
     dict(
         slug="ai-movie-trailer", order=4, category="media", completed="2026-10-01",
@@ -128,25 +128,36 @@ PROJECTS = [
     dict(
         slug="machine-learning", order=5, category="ml", completed="2026-11-12",
         title="Machine Learning with scikit-learn",
-        summary="Supervised learning in Python: regression and classification models trained, evaluated, and compared with scikit-learn.",
+        summary="Supervised learning in Python: a k-NN classifier that reads handwritten digits at 97.8% accuracy and a regression model that predicts California home values.",
         business_problem=(
-            "[TODO: confirm dataset and framing from the Nov 3-12 classes] Businesses use the same two patterns constantly: predict a number "
-            "(price, demand, revenue) and predict a category (will this customer churn, is this transaction fraud). This project built both kinds "
-            "of model on real datasets and measured how well they actually predict."
+            "Businesses lean on two prediction patterns over and over: predict a category (is this transaction fraud, which rating does this "
+            "product get, which digit did the customer write on the form) and predict a number (what is this house worth, what will demand be). "
+            "This project built both kinds of model on real datasets, measured how well they generalize to data they had never seen, and read the "
+            "results the way a decision-maker would: where is the model wrong, and does that matter?"
         ),
-        tools_used="Python, scikit-learn, pandas, NumPy, matplotlib, train_test_split, LinearRegression, LogisticRegression, DecisionTree / RandomForest, VS Code",
+        tools_used="Python, scikit-learn, pandas, seaborn, matplotlib, k-Nearest Neighbors, Linear Regression, train_test_split, confusion matrix, VS Code, Git",
         key_features=(
-            "Loaded and explored a dataset bundled with scikit-learn\n"
-            "Split data into training and test sets to measure real generalization\n"
-            "Regression model with MAE / RMSE / R-squared evaluation\n"
-            "Classification model with accuracy and a confusion matrix\n"
-            "Compared algorithms and interpreted which features mattered"
+            "Digits classifier: 1,797 handwritten digits (8x8 pixel grids, 64 features) split 75/25, k-NN fit and predict, 97.78% accuracy on the test set\n"
+            "Confusion-matrix heatmap showing which digits get confused (8 is the hardest class because people do not close the loops)\n"
+            "Iris classifier: same pipeline on a second dataset, printing species names, 97.4% accuracy\n"
+            "California housing regression: 20,640 census block groups, 8 features, multiple linear regression with per-feature coefficients (median income matters most)\n"
+            "Evaluation beyond the class: MAE, RMSE and R-squared, plus an expected-vs-predicted plot against the perfect-prediction line\n"
+            "Diabetes-progression regression as a second exercise\n"
+            "All plots saved to files so results are reproducible with one command"
         ),
-        role="Individual, built along with the in-class walkthrough and the Machine Learning Part I-III decks.",
-        challenge="[TODO]",
-        lessons_learned="[TODO]",
-        image="", image_caption="",
-        github_url="", demo_url="", demo_label="",
+        role="Individual. Built along with the Nov 3-12 in-class walkthroughs, then rebuilt it as a clean repo with the plots saved to disk and regression metrics added.",
+        challenge=(
+            "Interpreting results honestly. The housing model's R-squared is about 0.60 and it under-predicts expensive homes, because the data "
+            "has no square footage, school quality or distance to the coast. The lesson was that a model is only as good as its features, and "
+            "that a number like 97.8% means something different for a ZIP-code reader than it would for a self-driving car."
+        ),
+        lessons_learned=(
+            "fit() is where learning happens and predict() must never see the answers, otherwise the score is meaningless. The confusion matrix tells "
+            "you more than accuracy does. And the same five-line pipeline (load, split, fit, predict, score) works for any dataset, which is why "
+            "scikit-learn is the starting point for business ML."
+        ),
+        image="portfolio/img/digits_confusion.png", image_caption="Confusion matrix for the digits k-NN classifier: rows are the true digit, columns the prediction. Off-diagonal cells are the mistakes.",
+        github_url="https://github.com/huntermeyers321-ux/ml_scikit_learn", demo_url="", demo_label="",
     ),
     dict(
         slug="court-call", order=6, category="web", completed="2026-12-03",
