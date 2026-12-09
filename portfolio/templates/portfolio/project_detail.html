@@ -1,0 +1,55 @@
+{% extends "portfolio/base.html" %}
+{% load static %}
+{% block title %}{{ project.title }} | Hunter Meyers{% endblock %}
+{% block content %}
+<div class="container py-5">
+  <nav aria-label="breadcrumb"><ol class="breadcrumb small"><li class="breadcrumb-item"><a href="{% url 'portfolio:projects' %}">Projects</a></li><li class="breadcrumb-item active" aria-current="page">{{ project.title }}</li></ol></nav>
+  <span class="badge badge-cat">{{ project.get_category_display }}</span>
+  <h1 class="h2 mt-2">{{ project.title }}</h1>
+  <p class="lead">{{ project.summary }}</p>
+  <div class="mb-4">
+    {% if project.demo_url %}<a class="btn btn-success me-2" href="{{ project.demo_url }}" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right"></i> {{ project.demo_label }}</a>{% endif %}
+    {% if project.github_url %}<a class="btn btn-outline-dark" href="{{ project.github_url }}" target="_blank" rel="noopener"><i class="bi bi-github"></i> GitHub</a>{% endif %}
+  </div>
+
+  {% if project.image %}
+  <figure class="mb-5">
+    <img class="img-fluid rounded border detail-img w-100" src="{% static project.image %}" alt="{{ project.title }} screenshot">
+    {% if project.image_caption %}<figcaption class="text-muted small mt-2">{{ project.image_caption }}</figcaption>{% endif %}
+  </figure>
+  {% endif %}
+
+  <div class="row g-5">
+    <div class="col-lg-8">
+      <h2 class="h4 section-title">Business problem</h2>
+      <p>{{ project.business_problem|linebreaksbr }}</p>
+
+      <h2 class="h4 section-title mt-4">Key features</h2>
+      <ul>{% for f in project.features_list %}<li>{{ f }}</li>{% endfor %}</ul>
+
+      <h2 class="h4 section-title mt-4">My role</h2>
+      <p>{{ project.role|linebreaksbr }}</p>
+
+      <h2 class="h4 section-title mt-4">Biggest challenge</h2>
+      <p>{{ project.challenge|linebreaksbr }}</p>
+
+      <h2 class="h4 section-title mt-4">What I learned</h2>
+      <p>{{ project.lessons_learned|linebreaksbr }}</p>
+    </div>
+    <div class="col-lg-4">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h3 class="h6 text-uppercase text-muted">Tools used</h3>
+          {% for t in project.tools_list %}<span class="badge bg-light text-dark border me-1 mb-1">{{ t }}</span>{% endfor %}
+          {% if project.completed %}<h3 class="h6 text-uppercase text-muted mt-3">Completed</h3><p class="mb-0">{{ project.completed|date:"F Y" }}</p>{% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="d-flex justify-content-between mt-5 pt-3 border-top">
+    <span>{% if prev_project %}<a class="text-decoration-none" href="{{ prev_project.get_absolute_url }}">&larr; {{ prev_project.title }}</a>{% endif %}</span>
+    <span>{% if next_project %}<a class="text-decoration-none" href="{{ next_project.get_absolute_url }}">{{ next_project.title }} &rarr;</a>{% endif %}</span>
+  </div>
+</div>
+{% endblock %}

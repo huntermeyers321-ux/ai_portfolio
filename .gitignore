@@ -1,0 +1,8 @@
+pf_venv/
+__pycache__/
+*.pyc
+db.sqlite3
+staticfiles/
+LOCAL_ADMIN_LOGIN.txt
+RENDER_ADMIN_LOGIN.txt
+.env

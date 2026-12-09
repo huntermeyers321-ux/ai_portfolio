@@ -1,0 +1,46 @@
+{% extends "portfolio/base.html" %}
+{% load static %}
+{% block title %}Resume | Hunter Meyers{% endblock %}
+{% block content %}
+<div class="container py-5">
+  <div class="d-flex flex-wrap justify-content-between align-items-end mb-4">
+    <h1 class="section-title h2 mb-0">Resume</h1>
+    <a class="btn btn-outline-success mt-3 mt-md-0" href="{% static 'portfolio/Hunter_Meyers_Resume.pdf' %}" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf"></i> Download PDF</a>
+  </div>
+  <p class="lead">Hunter Meyers &middot; Waco, TX &middot; <a href="mailto:hunter_meyers1@baylor.edu">hunter_meyers1@baylor.edu</a> &middot; <a href="https://www.linkedin.com/in/hunter-meyers1" target="_blank" rel="noopener">LinkedIn</a></p>
+
+  <h2 class="h4 section-title mt-5 mb-3">Education</h2>
+  {% for e in education %}
+  <div class="timeline-item">
+    <div class="d-flex justify-content-between flex-wrap"><strong>{{ e.title }}</strong><span class="text-muted">{{ e.start }}{% if e.end %} &ndash; {{ e.end }}{% endif %}</span></div>
+    <div class="text-muted">{{ e.organization }}{% if e.location %}, {{ e.location }}{% endif %}</div>
+    <ul class="mt-2 mb-0">{% for b in e.bullets_list %}<li>{{ b }}</li>{% endfor %}</ul>
+  </div>
+  {% endfor %}
+
+  <h2 class="h4 section-title mt-5 mb-3">Experience</h2>
+  {% for e in work %}
+  <div class="timeline-item">
+    <div class="d-flex justify-content-between flex-wrap"><strong>{{ e.title }}</strong><span class="text-muted">{{ e.start }} &ndash; {{ e.end }}</span></div>
+    <div class="text-muted">{{ e.organization }}{% if e.location %}, {{ e.location }}{% endif %}</div>
+    <ul class="mt-2 mb-0">{% for b in e.bullets_list %}<li>{{ b }}</li>{% endfor %}</ul>
+  </div>
+  {% endfor %}
+
+  <h2 class="h4 section-title mt-5 mb-3">Leadership</h2>
+  {% for e in leadership %}
+  <div class="timeline-item">
+    <div class="d-flex justify-content-between flex-wrap"><strong>{{ e.title }}</strong><span class="text-muted">{{ e.start }} &ndash; {{ e.end }}</span></div>
+    <div class="text-muted">{{ e.organization }}{% if e.location %}, {{ e.location }}{% endif %}</div>
+    <ul class="mt-2 mb-0">{% for b in e.bullets_list %}<li>{{ b }}</li>{% endfor %}</ul>
+  </div>
+  {% endfor %}
+
+  <h2 class="h4 section-title mt-5 mb-3">Skills &amp; awards</h2>
+  <ul>
+    <li>AI-first daily workflow; Chatbase, n8n, LangChain, scikit-learn, Django; Career Essentials in Generative AI certification (Microsoft &amp; LinkedIn, 2026)</li>
+    <li>Salesforce CRM, warm and cold outbound, lead generation, project management, POS systems</li>
+    <li>Baylor Distinction Award; 1350 SAT; volunteer youth soccer coach</li>
+  </ul>
+</div>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends "portfolio/base.html" %}
+{% block title %}Skills | Hunter Meyers{% endblock %}
+{% block content %}
+<div class="container py-5">
+  <h1 class="section-title h2 mb-4">Skills</h1>
+  <div class="row g-4">
+    {% for label, items in groups %}
+    <div class="col-md-6">
+      <div class="card shadow-sm h-100"><div class="card-body">
+        <h2 class="h5 mb-3">{{ label }}</h2>
+        {% for s in items %}
+        <div class="mb-3">
+          <div class="d-flex justify-content-between"><span>{{ s.name }}</span><small class="text-muted">{{ s.note }}</small></div>
+          <div class="progress skill-bar mt-1" role="progressbar" aria-label="{{ s.name }}" aria-valuenow="{{ s.level }}" aria-valuemin="0" aria-valuemax="5">
+            <div class="progress-bar bg-success" style="width: {% widthratio s.level 5 100 %}%"></div>
+          </div>
+        </div>
+        {% endfor %}
+      </div></div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

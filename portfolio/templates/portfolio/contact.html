@@ -1,0 +1,32 @@
+{% extends "portfolio/base.html" %}
+{% block title %}Contact | Hunter Meyers{% endblock %}
+{% block content %}
+<div class="container py-5">
+  <h1 class="section-title h2 mb-4">Contact</h1>
+  <div class="row g-5">
+    <div class="col-lg-6">
+      <form method="post" novalidate>
+        {% csrf_token %}
+        {% for field in form %}
+        <div class="mb-3">
+          <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+          {{ field }}
+          {% for e in field.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+        </div>
+        {% endfor %}
+        <button class="btn btn-success" type="submit">Send message</button>
+      </form>
+    </div>
+    <div class="col-lg-5 offset-lg-1">
+      <h2 class="h5">Other ways to reach me</h2>
+      <ul class="list-unstyled">
+        <li class="mb-2"><i class="bi bi-envelope me-2"></i><a href="mailto:hunter_meyers1@baylor.edu">hunter_meyers1@baylor.edu</a></li>
+        <li class="mb-2"><i class="bi bi-linkedin me-2"></i><a href="https://www.linkedin.com/in/hunter-meyers1" target="_blank" rel="noopener">linkedin.com/in/hunter-meyers1</a></li>
+        <li class="mb-2"><i class="bi bi-github me-2"></i><a href="https://github.com/huntermeyers321-ux" target="_blank" rel="noopener">github.com/huntermeyers321-ux</a></li>
+        <li class="mb-2"><i class="bi bi-geo-alt me-2"></i>Waco, Texas</li>
+      </ul>
+      <p class="text-muted small">Messages submitted here are stored in the site's database and reviewed in the Django admin.</p>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,51 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Hunter Meyers | AI Portfolio{% endblock %}</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="{% static 'portfolio/css/site.css' %}" rel="stylesheet">
+</head>
+<body class="d-flex flex-column min-vh-100">
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+  <div class="container">
+    <a class="navbar-brand fw-semibold" href="{% url 'portfolio:home' %}">Hunter Meyers</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav ms-auto">
+        {% url 'portfolio:home' as u %}<li class="nav-item"><a class="nav-link {% if request.path == u %}active{% endif %}" href="{{ u }}">Home</a></li>
+        {% url 'portfolio:about' as u %}<li class="nav-item"><a class="nav-link {% if request.path == u %}active{% endif %}" href="{{ u }}">About</a></li>
+        {% url 'portfolio:projects' as u %}<li class="nav-item"><a class="nav-link {% if u in request.path %}active{% endif %}" href="{{ u }}">Projects</a></li>
+        {% url 'portfolio:skills' as u %}<li class="nav-item"><a class="nav-link {% if request.path == u %}active{% endif %}" href="{{ u }}">Skills</a></li>
+        {% url 'portfolio:resume' as u %}<li class="nav-item"><a class="nav-link {% if request.path == u %}active{% endif %}" href="{{ u }}">Resume</a></li>
+        {% url 'portfolio:contact' as u %}<li class="nav-item"><a class="nav-link {% if request.path == u %}active{% endif %}" href="{{ u }}">Contact</a></li>
+        {% if user.is_staff %}<li class="nav-item"><a class="nav-link" href="/admin/">Admin</a></li>{% endif %}
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<main class="flex-grow-1">
+  {% if messages %}
+  <div class="container mt-3">
+    {% for m in messages %}<div class="alert alert-{{ m.tags|default:'info' }} alert-dismissible fade show" role="alert">{{ m }}<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>{% endfor %}
+  </div>
+  {% endif %}
+  {% block content %}{% endblock %}
+</main>
+
+<footer class="bg-dark text-secondary py-4 mt-5">
+  <div class="container d-flex flex-wrap justify-content-between align-items-center small">
+    <span>&copy; 2026 Hunter Meyers &middot; MIS 4357 AI Portfolio &middot; Baylor University</span>
+    <span>
+      <a class="text-secondary text-decoration-none me-3" href="https://github.com/huntermeyers321-ux" target="_blank" rel="noopener"><i class="bi bi-github"></i> GitHub</a>
+      <a class="text-secondary text-decoration-none" href="https://www.linkedin.com/in/hunter-meyers1" target="_blank" rel="noopener"><i class="bi bi-linkedin"></i> LinkedIn</a>
+    </span>
+  </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

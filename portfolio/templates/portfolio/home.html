@@ -1,0 +1,45 @@
+{% extends "portfolio/base.html" %}
+{% load static %}
+{% block content %}
+<section class="hero py-5">
+  <div class="container py-4">
+    <p class="text-uppercase small mb-2 opacity-75">MIS 4357 &middot; AI: Principles &amp; Applications &middot; Fall 2026</p>
+    <h1 class="display-5 fw-bold">Hunter Meyers</h1>
+    <p class="lead mt-3">Baylor MIS and Management senior who builds with AI: chatbots, no-code agent workflows, LangChain agents, machine learning models, and Django web apps. This site is the portfolio of what I built this semester and what each project taught me about putting AI to work in a business.</p>
+    <div class="mt-4">
+      <a class="btn btn-light btn-lg me-2" href="{% url 'portfolio:projects' %}">View projects</a>
+      <a class="btn btn-outline-light btn-lg" href="{% url 'portfolio:resume' %}">Resume</a>
+    </div>
+  </div>
+</section>
+
+<section class="container py-5">
+  <h2 class="section-title h3 mb-4">Featured projects</h2>
+  <div class="row g-4">
+    {% for p in featured %}
+    <div class="col-md-6 col-lg-4">
+      <a class="text-decoration-none text-dark" href="{{ p.get_absolute_url }}">
+        <div class="card card-project h-100 shadow-sm">
+          {% if p.image %}<img class="card-img-top" src="{% static p.image %}" alt="{{ p.title }}">{% endif %}
+          <div class="card-body">
+            <span class="badge badge-cat mb-2">{{ p.get_category_display }}</span>
+            <h5 class="card-title">{{ p.title }}</h5>
+            <p class="card-text small text-muted">{{ p.summary }}</p>
+          </div>
+        </div>
+      </a>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="bg-light py-5">
+  <div class="container">
+    <div class="row g-4 text-center">
+      <div class="col-md-4"><i class="bi bi-robot fs-1 text-success"></i><h5 class="mt-2">AI agents &amp; automation</h5><p class="text-muted small">Chatbase, n8n multi-agent workflows, LangChain + Google APIs</p></div>
+      <div class="col-md-4"><i class="bi bi-graph-up-arrow fs-1 text-success"></i><h5 class="mt-2">Machine learning</h5><p class="text-muted small">scikit-learn classification and regression, model evaluation</p></div>
+      <div class="col-md-4"><i class="bi bi-window-stack fs-1 text-success"></i><h5 class="mt-2">Full-stack Django</h5><p class="text-muted small">Models, views, templates, auth, deployed on Render</p></div>
+    </div>
+  </div>
+</section>
+{% endblock %}
