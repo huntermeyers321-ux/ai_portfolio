@@ -6,7 +6,7 @@ from .models import Project, Skill, Experience
 
 
 def home(request):
-    featured = Project.objects.filter(required=True)[:6]
+    featured = Project.objects.filter(required=True)[:3]
     return render(request, "portfolio/home.html", {"featured": featured})
 
 

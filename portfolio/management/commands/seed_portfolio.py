@@ -96,7 +96,7 @@ PROJECTS = [
         github_url="https://github.com/huntermeyers321-ux/langchain_agent", demo_url="", demo_label="",
     ),
     dict(
-        slug="baylor-breakout-trailer", order=4, category="media", completed="2026-10-01",
+        slug="baylor-breakout-trailer", order=6, category="media", completed="2026-10-01",
         title="Baylor Breakout: AI Movie Trailer ($100 Million Movie Challenge)",
         summary="A team-produced AI movie: three generated posters and a 30-second trailer for Baylor Breakout, a campus mystery in which our own team plays the heroes and Dr. Bhojwani plays the villain.",
         business_problem=(
@@ -129,7 +129,7 @@ PROJECTS = [
         demo_url="/static/portfolio/baylor-breakout-trailer.mp4", demo_label="Watch the trailer",
     ),
     dict(
-        slug="machine-learning", order=5, category="ml", completed="2026-11-12",
+        slug="machine-learning", order=4, category="ml", completed="2026-11-12",
         title="Machine Learning with scikit-learn",
         summary="Supervised learning in Python: a k-NN classifier that reads handwritten digits at 97.8% accuracy and a regression model that predicts California home values.",
         business_problem=(
@@ -163,7 +163,7 @@ PROJECTS = [
         github_url="https://github.com/huntermeyers321-ux/ml_scikit_learn", demo_url="", demo_label="",
     ),
     dict(
-        slug="court-call", order=6, category="web", required=True, completed="2026-12-03",
+        slug="court-call", order=5, category="web", required=True, completed="2026-12-03",
         title="Court Call: Pickleball League Manager (Django)",
         summary="A Django web app, vibe-coded for a real client, that runs pickleball leagues: players, teams, round-robin schedules, live scores, and standings.",
         business_problem=(

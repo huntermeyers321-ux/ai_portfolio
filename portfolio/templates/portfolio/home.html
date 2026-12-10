@@ -15,7 +15,7 @@
 </section>
 
 <section class="container py-5">
-  <h2 class="section-title h3 mb-4">Featured projects</h2>
+  <div class="d-flex justify-content-between align-items-end mb-4"><h2 class="section-title h3 mb-0">Featured projects</h2><a class="btn btn-outline-success btn-sm" href="{% url 'portfolio:projects' %}">All projects</a></div>
   <div class="row g-4">
     {% for p in featured %}
     <div class="col-md-6 col-lg-4">
