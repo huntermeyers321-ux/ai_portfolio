@@ -40,6 +40,8 @@
       <img class="img-fluid rounded border" src="{% static 'portfolio/img/n8n-handyman-flow.png' %}" alt="n8n handyman workflow diagram">
       {% endif %}
       {% if project.slug == "baylor-breakout-trailer" %}
+      <h2 class="h4 section-title mt-4">Watch the trailer</h2>
+      <video class="w-100 rounded border" controls preload="metadata" poster="{% static 'portfolio/img/movie-title.jpg' %}"><source src="{% static 'portfolio/baylor-breakout-trailer.mp4' %}" type="video/mp4">Your browser does not support video.</video>
       <h2 class="h4 section-title mt-4">Title card and the feral bear</h2>
       <div class="row g-3"><div class="col-md-6"><img class="img-fluid rounded border" src="{% static 'portfolio/img/movie-title.jpg' %}" alt="Baylor Breakout title card"></div><div class="col-md-6"><img class="img-fluid rounded border" src="{% static 'portfolio/img/movie-bear.jpg' %}" alt="The feral Baylor bear"></div></div>
       {% endif %}

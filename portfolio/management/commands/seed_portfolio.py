@@ -126,7 +126,7 @@ PROJECTS = [
             "posters and trailer felt like one movie."
         ),
         image="portfolio/img/movie-storyboard.jpg", image_caption="Frames from the Baylor Breakout trailer: campus, the villain's lab, the feral bear, the heroes, and the title card.",
-        demo_url="", demo_label="Watch the trailer",
+        demo_url="/static/portfolio/baylor-breakout-trailer.mp4", demo_label="Watch the trailer",
     ),
     dict(
         slug="machine-learning", order=5, category="ml", completed="2026-11-12",
