@@ -5,7 +5,7 @@ from portfolio.models import Project, Skill, Experience
 
 PROJECTS = [
     dict(
-        slug="chatbot", order=1, category="ai", completed="2026-08-30",
+        slug="chatbot", order=8, category="ai", required=False, completed="2026-08-30",
         title="Hunter's AI Advisor (Chatbase chatbot)",
         summary="A knowledge-grounded chatbot that answers small-business owners' questions about adopting AI, built and deployed on Chatbase.",
         business_problem=(
@@ -62,7 +62,7 @@ PROJECTS = [
             "An agent is reasoning plus tools plus memory plus a feedback loop, and the work is in the handoffs. Separate agents with one job each "
             "are easier to debug than one giant prompt, and anything that must be exactly right (math, prices) belongs in code or data, not in the model."
         ),
-        image="", image_caption="",
+        image="portfolio/img/n8n-jobsearch-run.jpg", image_caption="The n8n Job Search Agent after a successful run: chat trigger, AI Agent with model, memory, Adzuna tool and output parser, then Code and Google Sheets. The handyman mid-term used the same building blocks with four agents (diagram below).",
         demo_url="", demo_label="",
     ),
     dict(
@@ -92,37 +92,40 @@ PROJECTS = [
             "LangChain's create_agent pattern (model, tools, system prompt) is the same shape as the n8n AI Agent node, which made the concepts "
             "transfer. Setting temperature to 0 matters when the output feeds a tool. Most 'AI bugs' are setup bugs."
         ),
-        image="", image_caption="",
+        image="portfolio/img/langchain-agent-flow.png", image_caption="How job_search_agent.py is wired: the agent decides when to call the search_jobs tool, which hits the Adzuna API and logs results without duplicates.",
         github_url="https://github.com/huntermeyers321-ux/langchain_agent", demo_url="", demo_label="",
     ),
     dict(
-        slug="ai-movie-trailer", order=4, category="media", completed="2026-10-01",
-        title="The $100 Million Movie Challenge (AI image and video)",
-        summary="A team-produced movie concept, three AI-generated posters, and a 30-second AI trailer starring our own team as the characters.",
+        slug="baylor-breakout-trailer", order=4, category="media", completed="2026-10-01",
+        title="Baylor Breakout: AI Movie Trailer ($100 Million Movie Challenge)",
+        summary="A team-produced AI movie: three generated posters and a 30-second trailer for Baylor Breakout, a campus mystery in which our own team plays the heroes and Dr. Bhojwani plays the villain.",
         business_problem=(
-            "Our team was a movie studio pitching the class, as investors, for $100 million. The deliverables were a marketing campaign: three "
-            "posters (hero, world, mystery) and a trailer with story, dialogue, sound, and a consistent visual style, all generated with AI from "
-            "reference photos of ourselves. The grade came from creativity, prompt engineering, and character consistency across every asset."
+            "Our team was a movie studio pitching the class, as investors, for $100 million. The deliverables were a full marketing campaign: an "
+            "original concept, three posters (hero, world, mystery) and a 30-second trailer with story, dialogue, sound and one consistent visual "
+            "style, all generated with AI from reference photos of ourselves. Premise: an evil computer scientist injects the Baylor bear mascot with "
+            "a serum that turns it feral, and three students have to stop it. Tagline: Tradition just got teeth."
         ),
-        tools_used="Google AI Studio / Gemini (images), image-to-video generation, CapCut, ChatGPT for prompt refinement, iPhone reference photos",
+        tools_used="CapCut AI (image and video generation, assembly), Google Gemini / AI Studio for images and prompt drafts, ChatGPT for prompt refinement, iPhone reference photos",
         key_features=(
-            "Original title, genre, premise, cast, setting, and target audience\n"
-            "Three posters that share one visual identity but do different marketing jobs\n"
-            "30-second trailer: establishing shots, close-ups, an action beat, title card, and tagline\n"
-            "Team photos used as reference images so each character still looks like the real person\n"
+            "Original title, genre (Scooby-Doo style campus mystery, timed for Halloween), premise, cast, setting and target audience\n"
+            "Three posters sharing one visual identity: the scientist with the serum, the three heroes, and a mystery poster with Pat Neff Hall and a Baylor-logo serum vial\n"
+            "30-second trailer: establishing shots of campus, the villain in the Baylor Computer Science Lab, the feral bear at the gates, the heroes with a campus map, title card and tagline\n"
+            "Team members as the characters, generated from our own photos; the professor as the villain\n"
             "Two documented prompt-evolution examples: original prompt, what was wrong, revised prompt, improved result\n"
-            "Live pitch to the class, followed by the investment vote"
+            "Live pitch to the class followed by the $100 million investment vote"
         ),
-        role="Team project. [TODO: Hunter's part: which posters/scenes/prompts he produced, and who was on the team]",
+        role="Team project. We built the concept together, took reference photos of ourselves, generated the character and scene images and the three posters, and assembled the trailer with music and the title card in CapCut, whose free credits let us finish the whole thing at no cost.",
         challenge=(
-            "Character consistency. Image models kept changing faces, ages, and clothing between shots, and some prompts were refused as unsafe. "
-            "Shorter prompts, explicit reference images, and describing the character the same way every time fixed most of it."
+            "Character consistency. The generators kept prioritizing one teammate's face and would not register the others, and faces, ages and clothing "
+            "drifted between shots. We uploaded many more reference images, described each character the same way every time, and kept clips short, "
+            "because quality dropped sharply past five or six seconds."
         ),
         lessons_learned=(
-            "Prompting is iteration, not one perfect sentence. Using a chat model to write and refine the generation prompt worked better than "
-            "writing it by hand, and curating (rejecting and regenerating) was most of the work."
+            "Prompting is iteration, not one perfect sentence. Using a chat model to write and refine the generation prompt (theme, style, premise, shot "
+            "by shot) worked far better than writing it by hand, and most of the real work was curation: rejecting output and regenerating until the "
+            "posters and trailer felt like one movie."
         ),
-        image="", image_caption="",
+        image="portfolio/img/movie-storyboard.jpg", image_caption="Frames from the Baylor Breakout trailer: campus, the villain's lab, the feral bear, the heroes, and the title card.",
         demo_url="", demo_label="Watch the trailer",
     ),
     dict(
@@ -160,7 +163,7 @@ PROJECTS = [
         github_url="https://github.com/huntermeyers321-ux/ml_scikit_learn", demo_url="", demo_label="",
     ),
     dict(
-        slug="court-call", order=6, category="web", completed="2026-12-03",
+        slug="court-call", order=6, category="web", required=True, completed="2026-12-03",
         title="Court Call: Pickleball League Manager (Django)",
         summary="A Django web app, vibe-coded for a real client, that runs pickleball leagues: players, teams, round-robin schedules, live scores, and standings.",
         business_problem=(
@@ -186,7 +189,7 @@ PROJECTS = [
             "Vibe coding works when you own the requirements and the testing. Knowing Django's structure from the Learning Log project is what made "
             "it possible to steer the AI instead of just accepting whatever it produced."
         ),
-        image="", image_caption="",
+        image="portfolio/img/court-call-home.jpg", image_caption="Court Call home page: players enter a join code, spectators browse open leagues, the director signs in as admin.",
         github_url="https://github.com/huntermeyers321-ux/court_call", demo_url="https://court-call.onrender.com", demo_label="Live site",
     ),
     dict(
@@ -208,7 +211,7 @@ PROJECTS = [
         role="Individual. Followed the course video series, then fixed the parts that broke on a Linux server (case-sensitive template paths, allowed hosts, HTTPS proxy settings).",
         challenge="The app worked locally and failed on Render. Linux is case-sensitive, so a lowercase templates folder that worked on Windows did not resolve in production.",
         lessons_learned="How a request flows through URLs, views, models, and templates, and why deployment settings (ALLOWED_HOSTS, CSRF_TRUSTED_ORIGINS, static files) are part of the app, not an afterthought.",
-        image="", image_caption="",
+        image="portfolio/img/learning-log-home.jpg", image_caption="Learning Log home page, live on Render.",
         github_url="https://github.com/huntermeyers321-ux/learning_log", demo_url="https://learning-log-6pvi.onrender.com/", demo_label="Live site",
     ),
 ]
