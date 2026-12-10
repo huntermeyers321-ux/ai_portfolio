@@ -98,7 +98,7 @@ PROJECTS = [
     dict(
         slug="baylor-breakout-trailer", order=6, category="media", completed="2026-10-01",
         title="Baylor Breakout: AI Movie Trailer ($100 Million Movie Challenge)",
-        summary="A team-produced AI movie: three generated posters and a 30-second trailer for Baylor Breakout, a campus mystery in which our own team plays the heroes and Dr. Bhojwani plays the villain.",
+        summary="A team exercise in AI image and video generation: posters and a 30-second trailer for a campus mystery called Baylor Breakout, and an honest look at where today's generators still fall short.",
         business_problem=(
             "Our team was a movie studio pitching the class, as investors, for $100 million. The deliverables were a full marketing campaign: an "
             "original concept, three posters (hero, world, mystery) and a 30-second trailer with story, dialogue, sound and one consistent visual "
@@ -121,11 +121,13 @@ PROJECTS = [
             "because quality dropped sharply past five or six seconds."
         ),
         lessons_learned=(
-            "Prompting is iteration, not one perfect sentence. Using a chat model to write and refine the generation prompt (theme, style, premise, shot "
-            "by shot) worked far better than writing it by hand, and most of the real work was curation: rejecting output and regenerating until the "
-            "posters and trailer felt like one movie."
+            "This is the project I would redo first, and that is the point of it. Prompting is iteration, not one perfect sentence: using a chat model "
+            "to write and refine the generation prompt (theme, style, premise, shot by shot) beat writing it by hand, and most of the real work was "
+            "curation, rejecting output and regenerating. I also learned where the tools break: consistent faces, clips longer than a few seconds, and "
+            "anything the safety filter misreads. For a business, that means AI media is great for concepts and storyboards today, and still needs a "
+            "human editor before it is customer-facing."
         ),
-        image="portfolio/img/movie-storyboard.jpg", image_caption="Frames from the Baylor Breakout trailer: campus, the villain's lab, the feral bear, the heroes, and the title card.",
+        image="portfolio/img/movie-title.jpg", image_caption="Title card from the Baylor Breakout trailer.",
         demo_url="/static/portfolio/baylor-breakout-trailer.mp4", demo_label="Watch the trailer",
     ),
     dict(

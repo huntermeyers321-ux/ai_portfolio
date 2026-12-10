@@ -4,7 +4,7 @@
 {% block content %}
 <div class="container py-5">
   <nav aria-label="breadcrumb"><ol class="breadcrumb small"><li class="breadcrumb-item"><a href="{% url 'portfolio:projects' %}">Projects</a></li><li class="breadcrumb-item active" aria-current="page">{{ project.title }}</li></ol></nav>
-  <span class="badge badge-cat">{{ project.get_category_display }}</span>
+  <span class="badge badge-cat">{{ project.get_category_display }}</span>{% if project.slug == "baylor-breakout-trailer" %} <span class="badge bg-secondary">Team project</span>{% endif %}
   <h1 class="h2 mt-2">{{ project.title }}</h1>
   <p class="lead">{{ project.summary }}</p>
   <div class="mb-4">
@@ -40,10 +40,10 @@
       <img class="img-fluid rounded border" src="{% static 'portfolio/img/n8n-handyman-flow.png' %}" alt="n8n handyman workflow diagram">
       {% endif %}
       {% if project.slug == "baylor-breakout-trailer" %}
-      <h2 class="h4 section-title mt-4">Watch the trailer</h2>
-      <video class="w-100 rounded border" controls preload="metadata" poster="{% static 'portfolio/img/movie-title.jpg' %}"><source src="{% static 'portfolio/baylor-breakout-trailer.mp4' %}" type="video/mp4">Your browser does not support video.</video>
-      <h2 class="h4 section-title mt-4">Title card and the feral bear</h2>
-      <div class="row g-3"><div class="col-md-6"><img class="img-fluid rounded border" src="{% static 'portfolio/img/movie-title.jpg' %}" alt="Baylor Breakout title card"></div><div class="col-md-6"><img class="img-fluid rounded border" src="{% static 'portfolio/img/movie-bear.jpg' %}" alt="The feral Baylor bear"></div></div>
+      <details class="mt-4">
+        <summary class="h6 text-success" style="cursor:pointer">Watch the 30-second trailer (team cut, generated with CapCut AI)</summary>
+        <video class="w-100 rounded border mt-3" controls preload="none" poster="{% static 'portfolio/img/movie-title.jpg' %}"><source src="{% static 'portfolio/baylor-breakout-trailer.mp4' %}" type="video/mp4">Your browser does not support video.</video>
+      </details>
       {% endif %}
     </div>
     <div class="col-lg-4">
