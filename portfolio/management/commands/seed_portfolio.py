@@ -6,8 +6,8 @@ from portfolio.models import Project, Skill, Experience
 PROJECTS = [
     dict(
         slug="chatbot", order=8, category="ai", required=False, completed="2026-08-30",
-        title="Hunter's AI Advisor (Chatbase chatbot)",
-        summary="A knowledge-grounded chatbot that answers small-business owners' questions about adopting AI, built and deployed on Chatbase.",
+        title="Hunter's AI Assistant (Chatbase chatbot)",
+        summary="A knowledge-grounded Chatbase chatbot, first built to advise small-business owners on AI and now retrained as the assistant in the corner of this site that answers questions about me.",
         business_problem=(
             "Small-business owners are curious about AI but do not know where to start, and an AI consultant cannot be online to answer "
             "the same first questions all day. The chatbot sits on the consultant's website and handles the basics: How can AI help my "
@@ -20,7 +20,8 @@ PROJECTS = [
             "Role instructions: professional tone, simplified answers, answer only from the sources\n"
             "Guardrails: admits when it does not know instead of inventing an answer, stays on topic\n"
             "Deployed as a public Chatbase chat page, embeddable as a website widget\n"
-            "Tested three ways: an answerable question, a question that needs the instructions, and an unanswerable question"
+            "Tested three ways: an answerable question, a question that needs the instructions, and an unanswerable question\n"
+            "December update: retrained on an About Hunter knowledge file and my resume, renamed Hunter's AI Assistant, and embedded on every page of this portfolio (bottom right)"
         ),
         role="Individual project. I chose the use case and audience, picked and uploaded the sources, wrote the role and constraint instructions, ran the three tests, and wrote the write-up.",
         challenge=(
@@ -31,8 +32,8 @@ PROJECTS = [
             "A chatbot is only as trustworthy as its sources and its guardrails. The role prompt sets personality and format; the constraints "
             "are what stop hallucination. Testing the failure case (a question it cannot answer) matters more than testing the easy case."
         ),
-        image="portfolio/img/chatbot-instructions.png", image_caption="The role and constraint instructions that govern Hunter's AI Advisor.",
-        demo_url="https://www.chatbase.co/Of51syPvtyy1x1OIWDy0E/help", demo_label="Try the chatbot",
+        image="portfolio/img/chatbot-instructions.png", image_caption="The original role and constraint instructions from the August build; the December version uses the same pattern with Hunter as the subject.",
+        demo_url="https://www.chatbase.co/Of51syPvtyy1x1OIWDy0E/help", demo_label="Open the chatbot",
     ),
     dict(
         slug="n8n-handyman-agents", order=2, category="ai", completed="2026-10-19",
