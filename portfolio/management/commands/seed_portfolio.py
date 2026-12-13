@@ -69,19 +69,19 @@ PROJECTS = [
     dict(
         slug="langchain-agent", order=3, category="ai", completed="2026-10-29",
         title="LangChain Agent in Python",
-        summary="A Python LangChain agent that chats with memory and searches live job listings through the Adzuna API, logging results to Google Sheets.",
+        summary="A Python LangChain agent that chats with memory and searches live job listings through the Adzuna API, logging every result to a CSV with no duplicates.",
         business_problem=(
             "The n8n unit showed what an agent can do with no code. This project rebuilt the same idea in Python with LangChain so the logic is "
             "portable, version-controlled, and not tied to a visual tool. The use case: a student tells the agent their major and city, and it "
-            "finds matching openings and writes them to a spreadsheet."
+            "finds matching openings and logs them to a spreadsheet file."
         ),
-        tools_used="Python 3.13, LangChain 1.4, langchain-openai (gpt-4.1-mini), python-dotenv, Adzuna REST API, Google Sheets API via OAuth, VS Code, Git",
+        tools_used="Python 3.13, LangChain 1.4, langchain-openai (gpt-4.1-mini), python-dotenv, Adzuna REST API, Python csv module, VS Code, Git",
         key_features=(
             "check_models.py smoke test that lists available OpenAI models to prove the key and environment work\n"
             "simple.py: one-shot question and answer through a LangChain agent\n"
             "simple2.py: terminal chat loop that keeps conversation history so follow-up questions have context\n"
             "Job-search agent: a tool that queries Adzuna by keywords and location and an agent that decides when to call it\n"
-            "Results appended to the same Google Sheet used in the n8n lab\n"
+            "Every listing appended to jobs_log.csv, skipping ids already logged, the same no-duplicates rule as the n8n Sheets log\n"
             "API keys kept in a .env file that is git-ignored"
         ),
         role="Individual project built along with the class walkthrough. I set up the virtual environment and requirements, wrote the chat scripts, wired the Adzuna tool, and used AI coding assistants to generate and debug the job-search version.",
